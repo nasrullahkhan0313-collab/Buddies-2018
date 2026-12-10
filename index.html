@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بڈیز 2018 — رفاہی و باہمی تعاون پورٹل (باغی قمر)</title>
+  <title>بڈیز گروپ 2018</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,8 +28,8 @@
   <header class="bg-teal-900 text-white shadow-md">
     <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div>
-        <h1 id="headerGroupName" class="text-2xl md:text-3xl font-bold">بڈیز 2018 — رفاہی و باہمی تعاون گروپ</h1>
-        <p id="headerSubtitle" class="text-teal-100 text-sm md:text-base mt-1">باغی قمر (Bagi Qamar) — باہمی مدد، رفاہی سرگرمیاں، موجودہ مقام/کام اور تازہ خبریں</p>
+        <h1 id="headerGroupName" class="text-2xl md:text-3xl font-bold">بڈیز گروپ 2018</h1>
+        <p id="headerSubtitle" class="text-teal-100 text-sm md:text-base mt-1">رفاہی کام، باہمی مدد، موجودہ مقام و کام، پروفائلز اور تازہ خبریں</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <span id="currentUserBadge" class="bg-teal-800 border border-teal-600 text-teal-50 px-3 py-1.5 rounded-lg text-sm">
@@ -56,16 +56,6 @@
   <!-- Main Container -->
   <main class="max-w-6xl mx-auto px-4 mt-6">
 
-    <!-- Notice Banner -->
-    <div class="bg-white border-r-4 border-teal-700 rounded-xl p-4 shadow-sm mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-      <div class="text-sm text-slate-700">
-        <strong class="text-teal-900">صاف ورژن تیار:</strong> تمام فرضی ڈیمو پوسٹس، فرضی خبریں اور فرضی اراکین ہٹا دیے گئے ہیں۔ آپ اب خود اپنی پوسٹ، مقام/کام اپڈیٹ اور 3 صفحات والی تازہ خبریں شامل کر سکتے ہیں۔
-      </div>
-      <button onclick="clearAllLocalData()" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg font-semibold shrink-0">
-        مقامی ڈیٹا ری سیٹ کریں
-      </button>
-    </div>
-
     <!-- Navigation Tabs -->
     <div class="flex flex-wrap gap-2 mb-6">
       <button id="tab-feed" onclick="switchTab('feed')" class="tab-btn active bg-white text-teal-900 border border-teal-200 px-4 py-2 rounded-xl font-bold text-sm shadow-sm transition">
@@ -75,10 +65,10 @@
         تازہ خبریں (3 صفحات)
       </button>
       <button id="tab-members" onclick="switchTab('members')" class="tab-btn bg-white text-teal-900 border border-teal-200 px-4 py-2 rounded-xl font-bold text-sm shadow-sm transition">
-        اراکین و منظوری
+        اراکین و پروفائلز
       </button>
       <button id="tab-settings" onclick="switchTab('settings')" class="tab-btn bg-white text-teal-900 border border-teal-200 px-4 py-2 rounded-xl font-bold text-sm shadow-sm transition">
-        سیٹنگز و رہنمائی
+        سیٹنگز
       </button>
     </div>
 
@@ -88,11 +78,11 @@
 
         <!-- Add Post / Status Form -->
         <div class="lg:col-span-1 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 h-fit">
-          <h2 class="text-lg font-bold text-teal-900 mb-3">نئی پوسٹ / مقام و کام شامل کریں</h2>
+          <h2 class="text-lg font-bold text-teal-900 mb-3">نئی پوسٹ / مقام و کام</h2>
           <form id="postForm" onsubmit="addFeedPost(event)" class="space-y-3.5 text-sm">
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">آپ کا نام</label>
-              <input id="postAuthor" type="text" required placeholder="مثال: نصر اللہ خان" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
+              <label class="block font-semibold text-slate-700 mb-1">نام</label>
+              <input id="postAuthor" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">قسم</label>
@@ -103,12 +93,12 @@
               </select>
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">موجودہ مقام / گاؤں یا شہر</label>
-              <input id="postLocation" type="text" required placeholder="مثال: باغی قمر یا ڈیرہ اسماعیل خان" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
+              <label class="block font-semibold text-slate-700 mb-1">موجودہ مقام / جگہ</label>
+              <input id="postLocation" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">تفصیل / پیغام</label>
-              <textarea id="postContent" rows="4" required placeholder="رفاہی کام، کسی دوست کی مدد یا آج کل آپ کیا کام کر رہے ہیں، یہاں لکھیں..." class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600"></textarea>
+              <label class="block font-semibold text-slate-700 mb-1">تفصیل</label>
+              <textarea id="postContent" rows="4" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600"></textarea>
             </div>
             <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2.5 rounded-xl transition">
               پوسٹ محفوظ کریں
@@ -119,7 +109,7 @@
         <!-- Feed List -->
         <div class="lg:col-span-2 space-y-4">
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-lg font-bold text-teal-900">گروپ کی سرگرمیاں اور اپڈیٹس</h2>
+            <h2 class="text-lg font-bold text-teal-900">گروپ فیڈ</h2>
             <div class="flex flex-wrap gap-1.5" id="feedFilterBtns">
               <button onclick="setFeedFilter('all')" data-filter="all" class="filter-chip bg-teal-700 text-white px-3 py-1 rounded-lg text-xs font-bold">سب</button>
               <button onclick="setFeedFilter('رفاہی کام')" data-filter="رفاہی کام" class="filter-chip bg-slate-100 text-slate-700 px-3 py-1 rounded-lg text-xs font-bold">رفاہی کام</button>
@@ -139,26 +129,26 @@
 
         <!-- Add News Form -->
         <div class="lg:col-span-1 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 h-fit">
-          <h2 class="text-lg font-bold text-teal-900 mb-3">نئی خبر شامل کریں</h2>
+          <h2 class="text-lg font-bold text-teal-900 mb-3">نئی خبر</h2>
           <form id="newsForm" onsubmit="addNewsItem(event)" class="space-y-3.5 text-sm">
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">خبر کا صفحہ منتخب کریں</label>
+              <label class="block font-semibold text-slate-700 mb-1">صفحہ</label>
               <select id="newsPageSelect" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600">
-                <option value="1">صفحہ 1 — مقامی و علاقائی خبریں</option>
-                <option value="2">صفحہ 2 — رفاہی و فلاحی خبریں</option>
-                <option value="3">صفحہ 3 — اراکین و متفرق خبریں</option>
+                <option value="1">صفحہ 1</option>
+                <option value="2">صفحہ 2</option>
+                <option value="3">صفحہ 3</option>
               </select>
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">سرخی (Headline)</label>
-              <input id="newsTitle" type="text" required placeholder="خبر کی سرخی لکھیں" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
+              <label class="block font-semibold text-slate-700 mb-1">سرخی</label>
+              <input id="newsTitle" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">خبر کی تفصیل</label>
-              <textarea id="newsBody" rows="4" required placeholder="مکمل خبر یہاں تحریر کریں..." class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600"></textarea>
+              <label class="block font-semibold text-slate-700 mb-1">تفصیل</label>
+              <textarea id="newsBody" rows="4" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600"></textarea>
             </div>
             <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2.5 rounded-xl transition">
-              خبر شائع کریں
+              خبر محفوظ کریں
             </button>
           </form>
         </div>
@@ -166,7 +156,7 @@
         <!-- 3 Pages Display -->
         <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
-            <h2 id="newsPageHeading" class="text-lg font-bold text-teal-900">صفحہ 1 — مقامی و علاقائی خبریں</h2>
+            <h2 id="newsPageHeading" class="text-lg font-bold text-teal-900">تازہ خبریں — صفحہ 1</h2>
             <div class="flex gap-2">
               <button onclick="switchNewsPage(1)" id="newsBtn1" class="bg-teal-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold">صفحہ 1</button>
               <button onclick="switchNewsPage(2)" id="newsBtn2" class="bg-slate-100 text-slate-700 px-3.5 py-1.5 rounded-xl text-xs font-bold">صفحہ 2</button>
@@ -179,71 +169,101 @@
       </div>
     </section>
 
-    <!-- SECTION 3: MEMBERS & APPROVAL -->
+    <!-- SECTION 3: MEMBERS & PROFILES -->
     <section id="section-members" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="text-lg font-bold text-teal-900">اراکین کی فہرست اور ایڈمن منظوری</h2>
-            <p class="text-xs text-slate-500">رجسٹریشن کے بعد ایڈمن منظوری اور او ٹی پی تصدیق سے رکن فعال ہوتا ہے۔</p>
-          </div>
-          <button onclick="openAuthModal('register')" class="bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-xl text-xs font-bold">
-            + نیا رکن رجسٹر کریں
-          </button>
-        </div>
-        <div id="membersContainer" class="space-y-3"></div>
-      </div>
-    </section>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-    <!-- SECTION 4: SETTINGS & GUIDE -->
-    <section id="section-settings" class="hidden space-y-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        <!-- Settings Form -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-          <h2 class="text-lg font-bold text-teal-900 mb-3">گروپ و ایڈمن سیٹنگز</h2>
-          <form id="settingsForm" onsubmit="saveSettings(event)" class="space-y-3.5 text-sm">
+        <!-- Add / Update Member Profile & Photo -->
+        <div class="lg:col-span-1 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 h-fit">
+          <h2 id="profileFormTitle" class="text-lg font-bold text-teal-900 mb-3">رکن پروفائل / تصویر شامل یا اپڈیٹ کریں</h2>
+          <form id="profileForm" onsubmit="saveMemberProfile(event)" class="space-y-3 text-sm">
+            <input id="editMemberId" type="hidden" />
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">ایڈمن جی میل ایڈریس (جہاں منظوری کا او ٹی پی آئے گا)</label>
-              <input id="cfgAdminEmail" type="email" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
+              <label class="block font-semibold text-slate-700 mb-1">نام</label>
+              <input id="profName" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">گروپ کا نام</label>
-              <input id="cfgGroupName" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
+              <label class="block font-semibold text-slate-700 mb-1">شناختی کارڈ نمبر (CNIC)</label>
+              <input id="profCnic" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">علاقہ / گاؤں</label>
-              <input id="cfgVillage" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
+              <label class="block font-semibold text-slate-700 mb-1">گاؤں / علاقہ</label>
+              <input id="profVillage" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">او ٹی پی (OTP) مدت (منٹ میں)</label>
-              <input id="cfgOtpMinutes" type="number" min="1" max="60" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
+              <label class="block font-semibold text-slate-700 mb-1">رابطہ (موبائل یا جی میل)</label>
+              <input id="profContact" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">رکن کو او ٹی پی بھیجنے کا طریقہ</label>
-              <select id="cfgOtpChannel" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600">
-                <option value="جی میل ای میل">جی میل ای میل</option>
-                <option value="موبائل نمبر / ایس ایم ایس">موبائل نمبر / ایس ایم ایس</option>
-                <option value="موبائل اور جی میل دونوں">موبائل اور جی میل دونوں</option>
-              </select>
+              <label class="block font-semibold text-slate-700 mb-1">موجودہ کام اور مقام</label>
+              <input id="profWorkLocation" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
             </div>
-            <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2.5 rounded-xl transition">
-              سیٹنگز محفوظ کریں
-            </button>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">تصویر منتخب کریں</label>
+              <input id="profPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-teal-600" />
+              <div id="photoPreviewWrap" class="mt-2 hidden items-center gap-2">
+                <img id="photoPreviewImg" src="" alt="Preview" class="w-12 h-12 rounded-full object-cover border border-slate-300" />
+                <button type="button" onclick="clearPhotoPreview()" class="text-xs text-rose-600 hover:underline">تصویر ہٹائیں</button>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-bold py-2.5 rounded-xl transition">
+                پروفائل محفوظ کریں
+              </button>
+              <button type="button" onclick="resetProfileForm()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3.5 py-2.5 rounded-xl transition">
+                صاف کریں
+              </button>
+            </div>
           </form>
         </div>
 
-        <!-- How Multi-User Live Sync Works -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 text-sm text-slate-700">
-          <h2 class="text-lg font-bold text-teal-900">ڈیٹا اور او ٹی پی لائیو چلانے کی رہنمائی</h2>
-          <p>ابھی یہ فائل <code class="bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> کے ساتھ کام کر رہی ہے تاکہ ہر چیز آپ کے کنٹرول میں صاف رہے اور کوئی فرضی ڈیٹا نہ دکھے۔</p>
-          <ul class="list-disc pr-5 space-y-2">
-            <li><strong>پہلا قدم:</strong> اپنی پوسٹس، مقام/کام اپڈیٹس اور تین صفحات کی خبریں یہاں شامل کریں۔</li>
-            <li><strong>لائیو شیئرنگ (سب دوستوں کے لیے):</strong> تمام دوستوں کے موبائل پر ایک جیسا ڈیٹا ریفریش کرنے کے لیے بعد میں اس کے ساتھ کلاؤڈ ڈیٹا بیس (جیسے Supabase یا Firebase) جوڑا جائے گا۔</li>
-            <li><strong>حقیقی او ٹی پی:</strong> ایڈمن جی میل اور رکن کے او ٹی پی کو لائیو ای میل/ایس ایم ایس سروس سے جوڑنے پر اصلی کوڈز بھیجے جا سکیں گے۔</li>
-          </ul>
+        <!-- Members List & Admin Approval -->
+        <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 class="text-lg font-bold text-teal-900">اراکین کی فہرست اور منظوری</h2>
+            <button onclick="openAuthModal('register')" class="bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-xl text-xs font-bold">
+              + نئی رجسٹریشن
+            </button>
+          </div>
+          <div id="membersContainer" class="space-y-3"></div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- SECTION 4: SETTINGS -->
+    <section id="section-settings" class="hidden space-y-6">
+      <div class="max-w-2xl bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <h2 class="text-lg font-bold text-teal-900 mb-3">گروپ و او ٹی پی سیٹنگز</h2>
+        <form id="settingsForm" onsubmit="saveSettings(event)" class="space-y-3.5 text-sm">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">ایڈمن جی میل ایڈریس</label>
+            <input id="cfgAdminEmail" type="email" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">گروپ کا نام</label>
+            <input id="cfgGroupName" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">سب ٹائٹل / تعارف</label>
+            <input id="cfgSubtitle" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">او ٹی پی مدت (منٹ میں)</label>
+            <input id="cfgOtpMinutes" type="number" min="1" max="60" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">رکن کو او ٹی پی بھیجنے کا طریقہ</label>
+            <select id="cfgOtpChannel" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-teal-600">
+              <option value="جی میل ای میل">جی میل ای میل</option>
+              <option value="موبائل نمبر / ایس ایم ایس">موبائل نمبر / ایس ایم ایس</option>
+              <option value="موبائل اور جی میل دونوں">موبائل اور جی میل دونوں</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2.5 rounded-xl transition">
+            سیٹنگز محفوظ کریں
+          </button>
+        </form>
       </div>
     </section>
 
@@ -260,23 +280,23 @@
       <!-- Registration Step -->
       <form id="registerForm" onsubmit="submitRegistration(event)" class="space-y-3 text-sm">
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">مکمل نام</label>
-          <input id="regName" type="text" required placeholder="رکن کا نام" class="w-full border border-slate-300 rounded-xl px-3 py-2" />
+          <label class="block font-semibold text-slate-700 mb-1">نام</label>
+          <input id="regName" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2" />
         </div>
         <div>
           <label class="block font-semibold text-slate-700 mb-1">شناختی کارڈ نمبر (CNIC)</label>
-          <input id="regCnic" type="text" required placeholder="مثال: 38101-1234567-1" class="w-full border border-slate-300 rounded-xl px-3 py-2" />
+          <input id="regCnic" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2" />
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">گاؤں کا نام</label>
-          <input id="regVillage" type="text" required placeholder="مثال: باغی قمر" class="w-full border border-slate-300 rounded-xl px-3 py-2" />
+          <label class="block font-semibold text-slate-700 mb-1">گاؤں / علاقہ</label>
+          <input id="regVillage" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2" />
         </div>
         <div>
           <label class="block font-semibold text-slate-700 mb-1">موبائل نمبر یا جی میل آئی ڈی</label>
-          <input id="regContact" type="text" required placeholder="03xx-xxxxxxx یا name@gmail.com" class="w-full border border-slate-300 rounded-xl px-3 py-2" />
+          <input id="regContact" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2" />
         </div>
         <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2.5 rounded-xl">
-          درخواست جمع کریں اور ایڈمن او ٹی پی جنریٹ کریں
+          درخواست جمع کریں
         </button>
       </form>
 
@@ -284,8 +304,8 @@
       <form id="otpForm" onsubmit="verifyMemberOtp(event)" class="hidden space-y-3 text-sm">
         <p id="otpInfoText" class="text-slate-600 bg-amber-50 border border-amber-200 p-3 rounded-xl"></p>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">او ٹی پی کوڈ درج کریں</label>
-          <input id="otpInput" type="text" required placeholder="6 ہندسوں کا کوڈ" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-center tracking-widest font-bold" />
+          <label class="block font-semibold text-slate-700 mb-1">او ٹی پی کوڈ</label>
+          <input id="otpInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-center tracking-widest font-bold" />
         </div>
         <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2.5 rounded-xl">
           تصدیق اور لاگ ان کریں
@@ -295,13 +315,13 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'buddies_2018_clean_portal_v1';
+    const STORAGE_KEY = 'buddies_group_2018_v1';
 
     const defaultState = {
       settings: {
         adminEmail: 'inayat4480@gmail.com',
-        groupName: 'بڈیز 2018 — رفاہی و باہمی تعاون گروپ',
-        village: 'باغی قمر',
+        groupName: 'بڈیز گروپ 2018',
+        subtitle: 'رفاہی کام، باہمی مدد، موجودہ مقام و کام، پروفائلز اور تازہ خبریں',
         otpMinutes: 10,
         otpChannel: 'جی میل ای میل'
       },
@@ -315,6 +335,7 @@
     let state = loadState();
     let activeFeedFilter = 'all';
     let activeNewsPage = 1;
+    let currentPhotoDataUrl = '';
 
     function loadState() {
       try {
@@ -338,13 +359,6 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function clearAllLocalData() {
-      if (!confirm('کیا آپ واقعی تمام مقامی پوسٹس، خبریں اور اراکین کا ڈیٹا صاف کرنا چاہتے ہیں؟')) return;
-      state = structuredClone(defaultState);
-      saveState();
-      renderAll();
     }
 
     function switchTab(tabName) {
@@ -396,12 +410,7 @@
 
     function switchNewsPage(pageNum) {
       activeNewsPage = pageNum;
-      const titles = {
-        1: 'صفحہ 1 — مقامی و علاقائی خبریں',
-        2: 'صفحہ 2 — رفاہی و فلاحی خبریں',
-        3: 'صفحہ 3 — اراکین و متفرق خبریں'
-      };
-      document.getElementById('newsPageHeading').textContent = titles[pageNum];
+      document.getElementById('newsPageHeading').textContent = `تازہ خبریں — صفحہ ${pageNum}`;
       [1, 2, 3].forEach((n) => {
         document.getElementById(`newsBtn${n}`).className =
           n === pageNum
@@ -435,6 +444,101 @@
       renderNews();
     }
 
+    function handlePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        currentPhotoDataUrl = String(reader.result || '');
+        const wrap = document.getElementById('photoPreviewWrap');
+        const img = document.getElementById('photoPreviewImg');
+        img.src = currentPhotoDataUrl;
+        wrap.classList.remove('hidden');
+        wrap.classList.add('flex');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPhotoPreview() {
+      currentPhotoDataUrl = '';
+      document.getElementById('profPhotoFile').value = '';
+      const wrap = document.getElementById('photoPreviewWrap');
+      wrap.classList.add('hidden');
+      wrap.classList.remove('flex');
+    }
+
+    function resetProfileForm() {
+      document.getElementById('profileForm').reset();
+      document.getElementById('editMemberId').value = '';
+      document.getElementById('profileFormTitle').textContent = 'رکن پروفائل / تصویر شامل یا اپڈیٹ کریں';
+      clearPhotoPreview();
+    }
+
+    function startEditMember(memberId) {
+      const m = state.members.find((item) => item.id === memberId);
+      if (!m) return;
+      document.getElementById('editMemberId').value = m.id;
+      document.getElementById('profName').value = m.name || '';
+      document.getElementById('profCnic').value = m.cnic || '';
+      document.getElementById('profVillage').value = m.village || '';
+      document.getElementById('profContact').value = m.contact || '';
+      document.getElementById('profWorkLocation').value = m.workLocation || '';
+      document.getElementById('profileFormTitle').textContent = `${m.name} کی پروفائل اپڈیٹ کریں`;
+      currentPhotoDataUrl = m.photo || '';
+      const wrap = document.getElementById('photoPreviewWrap');
+      const img = document.getElementById('photoPreviewImg');
+      if (currentPhotoDataUrl) {
+        img.src = currentPhotoDataUrl;
+        wrap.classList.remove('hidden');
+        wrap.classList.add('flex');
+      } else {
+        wrap.classList.add('hidden');
+        wrap.classList.remove('flex');
+      }
+      switchTab('members');
+    }
+
+    function saveMemberProfile(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editMemberId').value.trim();
+      const name = document.getElementById('profName').value.trim();
+      const cnic = document.getElementById('profCnic').value.trim();
+      const village = document.getElementById('profVillage').value.trim();
+      const contact = document.getElementById('profContact').value.trim();
+      const workLocation = document.getElementById('profWorkLocation').value.trim();
+      if (!name || !cnic || !village || !contact) return;
+
+      if (editId) {
+        const idx = state.members.findIndex((m) => m.id === editId);
+        if (idx !== -1) {
+          state.members[idx] = {
+            ...state.members[idx],
+            name,
+            cnic,
+            village,
+            contact,
+            workLocation,
+            photo: currentPhotoDataUrl || state.members[idx].photo || ''
+          };
+        }
+      } else {
+        state.members.unshift({
+          id: Date.now().toString(),
+          name,
+          cnic,
+          village,
+          contact,
+          workLocation,
+          photo: currentPhotoDataUrl || '',
+          status: 'منظور شدہ / فعال (Active)'
+        });
+      }
+
+      saveState();
+      resetProfileForm();
+      renderMembers();
+    }
+
     function openAuthModal(mode) {
       const modal = document.getElementById('authModal');
       const regForm = document.getElementById('registerForm');
@@ -451,8 +555,8 @@
         regForm.classList.add('hidden');
         otpForm.classList.remove('hidden');
         document.getElementById('otpInfoText').textContent = state.pendingOtp
-          ? `او ٹی پی کوڈ (${state.pendingOtp.code}) ${state.settings.otpMinutes} منٹ کے لیے تیار ہے۔ تصدیق کے لیے نیچے درج کریں:`
-          : 'پہلے رجسٹریشن یا منظوری کے ذریعے او ٹی پی تیار کریں۔';
+          ? `او ٹی پی کوڈ (${state.pendingOtp.code}) ${state.settings.otpMinutes} منٹ کے لیے تیار ہے۔`
+          : 'رجسٹریشن یا منظوری کے بعد او ٹی پی درج کریں۔';
       }
     }
 
@@ -476,6 +580,8 @@
         cnic,
         village,
         contact,
+        workLocation: '',
+        photo: '',
         status: 'زیرِ التواء (Pending)'
       };
       state.members.unshift(member);
@@ -491,8 +597,7 @@
       closeAuthModal();
       switchTab('members');
       renderMembers();
-      alert(`درخواست درج ہو گئی۔ ایڈمن جی میل (${state.settings.adminEmail}) کے لیے ڈیمو او ٹی پی: ${adminOtp}
-اب "اراکین و منظوری" میں درخواست منظور کریں۔`);
+      alert(`درخواست درج ہو گئی۔ ایڈمن جی میل (${state.settings.adminEmail}) او ٹی پی: ${adminOtp}`);
     }
 
     function approveMember(memberId) {
@@ -507,7 +612,7 @@
       };
       saveState();
       renderMembers();
-      alert(`${member.name} کی درخواست منظور ہو گئی۔ رکن کے لاگ ان او ٹی پی کوڈ: ${memberOtp}`);
+      alert(`${member.name} منظور ہو گئے۔ رکن لاگ ان او ٹی پی: ${memberOtp}`);
       openAuthModal('login');
     }
 
@@ -537,7 +642,7 @@
       e.preventDefault();
       state.settings.adminEmail = document.getElementById('cfgAdminEmail').value.trim();
       state.settings.groupName = document.getElementById('cfgGroupName').value.trim();
-      state.settings.village = document.getElementById('cfgVillage').value.trim();
+      state.settings.subtitle = document.getElementById('cfgSubtitle').value.trim();
       state.settings.otpMinutes = Number(document.getElementById('cfgOtpMinutes').value) || 10;
       state.settings.otpChannel = document.getElementById('cfgOtpChannel').value;
       saveState();
@@ -546,8 +651,9 @@
     }
 
     function renderHeader() {
-      document.getElementById('headerGroupName').textContent = state.settings.groupName;
-      document.getElementById('headerSubtitle').textContent = `${state.settings.village} — باہمی مدد، رفاہی سرگرمیاں، موجودہ مقام/کام اور تازہ خبریں`;
+      document.title = state.settings.groupName || 'بڈیز گروپ 2018';
+      document.getElementById('headerGroupName').textContent = state.settings.groupName || 'بڈیز گروپ 2018';
+      document.getElementById('headerSubtitle').textContent = state.settings.subtitle || '';
       document.getElementById('currentUserBadge').textContent = state.currentUser
         ? `لاگ ان رکن: ${state.currentUser}`
         : 'موجودہ صارف: ایڈمن / رکن';
@@ -556,7 +662,7 @@
     function renderTicker() {
       const ticker = document.getElementById('tickerList');
       if (!state.posts.length) {
-        ticker.innerHTML = '<span class="text-amber-800">ابھی کوئی مقام یا کام کی اپڈیٹ درج نہیں کی گئی۔</span>';
+        ticker.innerHTML = '<span class="text-amber-800">ابھی کوئی مقام یا کام درج نہیں۔</span>';
         return;
       }
       ticker.innerHTML = state.posts
@@ -577,7 +683,7 @@
 
       if (!filtered.length) {
         container.innerHTML =
-          '<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200 text-sm">اس سیکشن میں ابھی کوئی پوسٹ موجود نہیں ہے۔ بائیں طرف سے نئی پوسٹ شامل کریں۔</div>';
+          '<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200 text-sm">ابھی کوئی پوسٹ موجود نہیں ہے۔</div>';
         return;
       }
 
@@ -588,7 +694,7 @@
             <div class="flex items-start justify-between gap-3">
               <div>
                 <span class="inline-block bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold px-2.5 py-0.5 rounded-lg">${escapeHtml(p.category)}</span>
-                <h3 class="font-bold text-slate-900 mt-1">${escapeHtml(p.author)} <span class="text-xs font-normal text-slate-500">— مقام: ${escapeHtml(p.location)}</span></h3>
+                <h3 class="font-bold text-slate-900 mt-1">${escapeHtml(p.author)} <span class="text-xs font-normal text-slate-500">— ${escapeHtml(p.location)}</span></h3>
               </div>
               <button onclick="deletePost('${p.id}')" class="text-xs text-rose-600 hover:underline">حذف کریں</button>
             </div>
@@ -605,7 +711,7 @@
       const items = state.news[activeNewsPage] || [];
       if (!items.length) {
         container.innerHTML =
-          `<div class="p-8 text-center text-slate-500 border border-dashed border-slate-200 rounded-xl text-sm">صفحہ ${activeNewsPage} پر ابھی کوئی خبر شامل نہیں کی گئی۔</div>`;
+          `<div class="p-8 text-center text-slate-500 border border-dashed border-slate-200 rounded-xl text-sm">صفحہ ${activeNewsPage} پر ابھی کوئی خبر موجود نہیں ہے۔</div>`;
         return;
       }
 
@@ -629,7 +735,7 @@
       const container = document.getElementById('membersContainer');
       if (!state.members.length) {
         container.innerHTML =
-          '<div class="p-8 text-center text-slate-500 border border-dashed border-slate-200 rounded-xl text-sm">ابھی کوئی رکن رجسٹر نہیں ہوا۔ "نئی رجسٹریشن" بٹن سے رکن شامل کریں۔</div>';
+          '<div class="p-8 text-center text-slate-500 border border-dashed border-slate-200 rounded-xl text-sm">ابھی کوئی رکن شامل نہیں ہے۔</div>';
         return;
       }
 
@@ -637,12 +743,21 @@
         .map(
           (m) => `
           <div class="border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm">
-            <div>
-              <div class="font-bold text-slate-900">${escapeHtml(m.name)} <span class="text-xs font-normal text-teal-700">(${escapeHtml(m.village)})</span></div>
-              <div class="text-xs text-slate-600 mt-0.5">شناختی کارڈ: ${escapeHtml(m.cnic)} | رابطہ: ${escapeHtml(m.contact)}</div>
-              <div class="text-xs font-bold mt-1 text-amber-800">حالت: ${escapeHtml(m.status)}</div>
+            <div class="flex items-start gap-3">
+              ${
+                m.photo
+                  ? `<img src="${m.photo}" alt="${escapeHtml(m.name)}" class="w-14 h-14 rounded-full object-cover border border-slate-300 shrink-0" />`
+                  : `<div class="w-14 h-14 rounded-full bg-teal-100 text-teal-900 font-bold flex items-center justify-center shrink-0 text-base">${escapeHtml((m.name || 'ر').slice(0, 2))}</div>`
+              }
+              <div>
+                <div class="font-bold text-slate-900">${escapeHtml(m.name)} <span class="text-xs font-normal text-teal-700">(${escapeHtml(m.village)})</span></div>
+                <div class="text-xs text-slate-600 mt-0.5">شناختی کارڈ: ${escapeHtml(m.cnic)} | رابطہ: ${escapeHtml(m.contact)}</div>
+                ${m.workLocation ? `<div class="text-xs text-slate-700 mt-0.5">کام / مقام: ${escapeHtml(m.workLocation)}</div>` : ''}
+                <div class="text-xs font-bold mt-1 text-amber-800">حالت: ${escapeHtml(m.status)}</div>
+              </div>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="startEditMember('${m.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg text-xs font-bold">پروفائل / تصویر</button>
               <button onclick="approveMember('${m.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold">منظور کریں</button>
               <button onclick="deleteMember('${m.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-1.5 rounded-lg text-xs font-bold">ہٹائیں</button>
             </div>
@@ -655,7 +770,7 @@
     function populateSettingsForm() {
       document.getElementById('cfgAdminEmail').value = state.settings.adminEmail;
       document.getElementById('cfgGroupName').value = state.settings.groupName;
-      document.getElementById('cfgVillage').value = state.settings.village;
+      document.getElementById('cfgSubtitle').value = state.settings.subtitle;
       document.getElementById('cfgOtpMinutes').value = state.settings.otpMinutes;
       document.getElementById('cfgOtpChannel').value = state.settings.otpChannel;
     }
